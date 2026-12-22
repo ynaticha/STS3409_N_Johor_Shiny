@@ -1,20 +1,24 @@
-# STS3409 — Johor Climate Analytics (GA1 & GA2)
+# STS3409 — Northern Johor Climate Analytics (GA1 & GA2)
 
-Repository for STS3409: Computational Statistics, containing deliverables for Group Assignment 1 (GA1)** and Group Assignment 2 (GA2) using Northern Johor climate data.
+Reproducible R repository for **STS3409: Computational Statistics**, containing **Group Assignment 1 (GA1)** and **Group Assignment 2 (GA2)** for Northern Johor climate analysis.
 
-## Repository Structure
-- `app.R` — GA2 interactive ShinyR application (hypothesis testing, ANOVA, GLM, and anomaly detection).
-- `johor_climate.csv` — Climate dataset loaded via a relative path.
-- `STS3409_N_JOHOR.R` — GA1 analysis script.
-- `renv.lock` & `.Rprofile` — Shared `renv` dependency snapshot and project auto-loader.
-- `.gitignore` — Excludes local R/cache artifacts (including `renv/library/`).
+## Repository Contents
+- `app.R` — Interactive ShinyR application for GA2.
+- `STS3409_N_JOHOR.R` — Analysis script for GA1.
+- `johor_climate.csv` — Climate dataset loaded using a relative path.
+- `renv.lock` — Shared `renv` package snapshot for reproducing the environment.
+- `.Rprofile` & `.gitignore` — Project configuration and ignored local/cache files (when present).
 
-## Data Source & Summary
-- **Source:** [Approved portal name, e.g., NASA Earthdata / World Bank Climate Change Indicators]
-- **Coverage & Variables:** [Add time span, record count, and key climate variables]
+## How to Run GA1 & GA2 (Graders / Reviewers)
+1. Download and extract the repository ZIP so `app.R`, `STS3409_N_JOHOR.R`, `johor_climate.csv`, and `renv.lock` are in the same folder.
+2. Open R or RStudio and run the commands below (if `renv` is not installed yet, run `install.packages("renv")` first; if prompted to activate the project, enter `1`):
 
-## Environment Setup (`renv`)
-1. Clone or download this repository and open the folder in RStudio.
-2. Restore the package environment:
-   ```r
-   renv::restore()
+```r
+setwd("path/to/STS3409_N_Johor_Shiny")
+renv::restore(prompt = FALSE)
+
+# Run GA2 (ShinyR App)
+shiny::runApp("app.R")
+
+# Run GA1 (R Script)
+source("STS3409_N_JOHOR.R")
